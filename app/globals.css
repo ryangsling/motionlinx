@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #0a0a0c;
+  color: #ffffff;
+  font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Caution-tape diagonal stripe pattern, used as background for CautionRule. */
+.caution-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #f5e60a 0,
+    #f5e60a 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+/* Subtle technical grid overlay for light panels. */
+.tech-grid-light {
+  background-color: #e8e8ea;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle technical grid for dark panels. */
+.tech-grid-dark {
+  background-color: #0a0a0c;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Atmospheric fog overlay for hero. */
+.hero-fog {
+  background:
+    radial-gradient(ellipse at 20% 100%, rgba(245, 230, 10, 0.08), transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(95, 185, 212, 0.06), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 154, 60, 0.04), transparent 70%);
+}
+
+/* Scan-line overlay for HUD panels. */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.015) 2px,
+    rgba(255, 255, 255, 0.015) 4px
+  );
+}
+
+/* Clip-corner variant for panels and cards. */
+.clip-corners {
+  clip-path: polygon(
+    0 8px,
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+
+/* HUD data text glow. */
+.text-glow-yellow {
+  text-shadow: 0 0 12px rgba(245, 230, 10, 0.4), 0 0 30px rgba(245, 230, 10, 0.15);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 12px rgba(95, 185, 212, 0.4), 0 0 30px rgba(95, 185, 212, 0.15);
+}
+
+/* Scrollbar styling that matches the aesthetic. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #18181a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a40;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4d4d54;
+}
+
+/* Selection. */
+::selection {
+  background: #f5e60a;
+  color: #0a0a0c;
+}
+
+/* Focus ring tuned to the palette. */
+:focus-visible {
+  outline: 1px solid #f5e60a;
+  outline-offset: 2px;
+}
+
+/* Hide scrollbar while preserving scroll. */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

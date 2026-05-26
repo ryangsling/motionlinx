@@ -1,0 +1,61 @@
+services:
+  motionlinx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: motionlinx:latest
+    container_name: motionlinx
+    ports:
+      - "6700:6700"
+    environment:
+      - NODE_ENV=production
+      # The iframe inside SEO-Toolkit points at this URL. From the browser's
+      # perspective (the iframe loads in your browser, not the container),
+      # this must be a URL your browser can reach. Use the host port the
+      # toolkit container exposes — by default localhost:6702.
+      - NEXT_PUBLIC_TOOLKIT_URL=${NEXT_PUBLIC_TOOLKIT_URL:-http://localhost:6702}
+      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-http://localhost:6700}
+      # SESSION_SECRET encrypts the auth cookie. Must be at least 32 chars.
+      # OVERRIDE THIS IN PRODUCTION via a real .env file — the default below
+      # is dev-only and is committed to the repo, so it offers no security.
+      - SESSION_SECRET=${SESSION_SECRET:-dev-only-secret-please-override-with-real-32-char-random-string-1234}
+      - DATA_DIR=/data
+    volumes:
+      # Persists the SQLite database across container rebuilds. Named volume
+      # so it works cleanly on Docker Desktop / Windows.
+      - motionlinx-data:/data
+    depends_on:
+      - toolkit
+    restart: unless-stopped
+    networks:
+      - motionlinx-net
+
+  # The SEO toolkit lives in its own container. By default we point at the
+  # `seo-utils-docker` project sitting alongside this one in e:\Claude. Swap
+  # the build context (or replace with `image:`) when you ship.
+  toolkit:
+    build:
+      context: ../seo-utils-docker
+      dockerfile: Dockerfile
+    image: seo-utils-docker:latest
+    container_name: motionlinx-toolkit
+    ports:
+      - "6702:6970"
+    env_file:
+      - ../seo-utils-docker/.env
+    environment:
+      DATABASE_URL: "sqlite:////data/seo_utils.db"
+      DATA_DIR: "/data"
+    volumes:
+      - ../seo-utils-docker/data:/data
+    restart: unless-stopped
+    networks:
+      - motionlinx-net
+
+networks:
+  motionlinx-net:
+    driver: bridge
+
+volumes:
+  motionlinx-data:
+    driver: local
